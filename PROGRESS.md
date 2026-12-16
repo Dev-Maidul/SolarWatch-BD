@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Research writing and application evidence complete. Next task — Day 14. Publication is pending.
+Current state — All 14 milestones complete locally. Real-data reproduction and offline DEMO verified. GitHub publication and hosted CI are pending owner authorization.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -17,7 +17,7 @@ Current state — Research writing and application evidence complete. Next task 
 | 11 | Dashboard | Complete | app/streamlit_app.py, make app and precomputed dashboard artefacts |
 | 12 | Tests and CI | Complete locally | checks.yml, test_pipeline_app.py, dashboard screenshots |
 | 13 | Report | Complete | README.md, reports/study.md, docs/interview.md, ignored local evidence |
-| 14 | Reproduce | Pending | |
+| 14 | Reproduce | Complete locally | docs/reproduce.md, clean-checkout verification of 15 artefacts |
 
 ## Session log
 
@@ -48,3 +48,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 12 · Added GitHub Actions for Python 3.13 and read-only repository access. The first offline smoke test found a pandas Index used as an array and failed at cumsum. Changed demo profiles to return NumPy arrays. make lint test and make demo then succeeded (23 tests). AppTest compared the filtered table with the actual downloaded CSV and exercised missing-data onboarding. The pinned Matplotlib stack emitted 14 Pyparsing deprecation warnings in the smoke test. Captured real data on Chrome at 1440 px and 390 px wide; chart widths were 960 and 358 px with no page-level overflow. Hosted CI remains pending publication.
 
 - 2026-12-16 · Day 13 · Replaced the starter README while preserving its original text in docs/START_HERE.md. Wrote the research report and five evidence-based interview responses. Checked local links and headline values against quality, paired, holdout and simulation artefacts. Verified school connections against official Vaasa, IHU and UPV/EHU course pages. Wrote the two CV bullets and motivation paragraph to ignored docs/application_evidence.md. Ruff and 23 tests passed. Linux CPython 3.13 wheels resolved for the lock; the hosted workflow remains unrun.
+
+- 2026-12-16 · Day 14 · Cloned the local main branch into a clean temporary checkout, imported the immutable publisher ZIP and created a fresh Python 3.13.2 environment. Ran make setup, lint, test, data, demo, pipeline and verify. Ruff, 23 tests and pip check passed, with 14 Matplotlib dependency deprecation warnings. All 15 numeric evidence artefacts reproduced within absolute and relative tolerance 1e-9. AppTest opened the reproduced real dashboard and confirmed 2,806 holdout windows. An independent make data run from an empty cache downloaded and verified the publisher ZIP and reused it without modifying the file. Confirmed make evaluate refuses to replace the first locked output without changing its checksum. Reviewed staged changes, all tracked paths, historical blobs, and common secret-signature patterns. Raw data, models, generated outputs and personal evidence are ignored. No GitHub remote is configured. Code licence selection remains pending. Next command for local use: make app.
