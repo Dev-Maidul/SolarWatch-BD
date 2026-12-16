@@ -47,11 +47,11 @@ def chart_layout(fig, x, y, **kwargs):
     )
 
 
-def chart_lines(frame, series, y_axis, x_axis="Dhaka local date"):
+def chart_lines(frame, series, y_axis, x_axis="Dhaka local date", mode="lines+markers"):
     fig = go.Figure()
     for field, name in series:
         fig.add_scatter(x=frame.index.tz_localize(None), y=frame[field], name=name,
-                        mode="lines+markers", connectgaps=False, marker={"size": 4},
+                        mode=mode, connectgaps=False, marker={"size": 4},
                         line={"color": COLORS.get(name, "#087986"), "width": 2},
                         hovertemplate="%{x|%d %b %H:%M}<br>%{y:.2f}<extra>%{fullData.name}</extra>")
     return chart_layout(fig, x_axis, y_axis)
@@ -64,9 +64,9 @@ def overview(days):
     cols[1].metric("Mean shared coverage", f"{days.coverage.mean():.0%}")
     cols[2].metric("Median daily signed gap", f"{eligible.median():.1%}" if len(eligible) else "Unknown")
     st.subheader("Daylight coverage")
-    st.caption("Shared 30-second slots from 06:00 to 18:00 in Dhaka. The line marks 80% coverage.")
+    st.caption("Scheduled logging runs from 06:00 to 18:00 in Dhaka. The line marks 80% shared coverage.")
     formatted = days.assign(coverage_pct=days.coverage * 100)
-    fig = chart_lines(formatted, [("coverage_pct", "Shared coverage")], "Coverage (%)")
+    fig = chart_lines(formatted, [("coverage_pct", "Shared coverage")], "Coverage (%)", mode="markers")
     fig.add_hline(y=80, line_dash="dot", line_color="#b4502a")
     fig.update_yaxes(range=[-3, 104])
     st.plotly_chart(fig, use_container_width=True, key="overview_coverage")
@@ -95,8 +95,9 @@ def comparison(windows, days):
     if coverage == 0 or daily.reference_w.isna().all():
         st.info("No eligible readings on this date. Choose another local date.")
         return
-    status = "Suitable for daily comparison" if coverage >= COVER else "Daily comparison unknown"
-    st.badge(f"{coverage:.0%} shared coverage · {status}", color="green" if coverage >= COVER else "orange")
+    eligible = bool(days.loc[days.index.date == day, "relative_gap"].notna().iloc[0])
+    status = "Daily gap available" if eligible else "Daily gap unknown"
+    st.badge(f"{coverage:.0%} shared coverage · {status}", color="green" if eligible else "orange")
     st.caption("15-minute means use common timestamps. Gaps indicate missing or insufficient coverage.")
     series = [(field, label) for field, label in zip(
         ("reference_w", "comparison_w"), options, strict=True
@@ -182,10 +183,10 @@ def model_evaluation(windows, reports, simulated):
         st.subheader("SIMULATED holdout detection")
         results = read(reports / "test_injection_results.csv")
         results["detected_pct"] = 100 * results.detected / results.injections
-        results["size"] = results.severity.map(lambda value: f"{value:.0%}")
+        severity = st.selectbox("Injected shortfall", sorted(results.severity.unique()), format_func=lambda x: f"{x:.0%}")
+        results = results.loc[results.severity.eq(severity)].copy()
         results["variant"] = results.method.str.title() + " · " + results.rule
-        fig = px.line(results, x="duration_minutes", y="detected_pct", color="variant",
-                      facet_col="size", markers=True)
+        fig = px.line(results, x="duration_minutes", y="detected_pct", color="variant", markers=True)
         chart_layout(fig, "Minutes", "Detected (%)")
         st.plotly_chart(fig, use_container_width=True, key="simulation_results")
 
@@ -195,14 +196,17 @@ def main():
     st.markdown(
         "<style>.block-container{max-width:1120px;padding-top:2.4rem;padding-bottom:2rem}"
         "@media(max-width:600px){.block-container{padding-top:2rem;padding-left:1rem;"
-        "padding-right:1rem}h1{font-size:2.1rem!important}}</style>",
+        "padding-right:1rem}h1{font-size:2.1rem!important}}[data-testid=stAppDeployButton]{display:none}</style>",
         unsafe_allow_html=True,
     )
     st.title("SolarWatch BD")
     st.write("Paired rooftop solar monitoring and expected-output estimation in Dhaka.")
-    processed = Path(os.environ.get("SOLARWATCH_PROCESSED", "data/processed"))
-    reports = Path(os.environ.get("SOLARWATCH_REPORTS", "reports"))
-    demo = os.environ.get("SOLARWATCH_DEMO") == "1"
+    reproduced = Path("artifacts/real/reports/metrics.json").is_file()
+    processed = Path(os.environ.get(
+        "SOLARWATCH_PROCESSED", "artifacts/real/processed" if reproduced else "data/processed"
+    ))
+    reports = Path(os.environ.get("SOLARWATCH_REPORTS", "artifacts/real/reports" if reproduced else "reports"))
+    demo = os.environ.get("SOLARWATCH_DEMO") == "1" or (processed.parent / "DEMO.txt").is_file()
     ready = all((processed / name).exists() for name in ("dashboard_windows.parquet", "paired_days.csv"))
     if not ready:
         st.info("Run `make setup` and `make pipeline` to prepare the real-data dashboard.")

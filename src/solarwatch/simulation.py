@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
-from solarwatch.alerts import eligible_days, event_table, signals, validation_inputs
+from solarwatch.alerts import EVENT_COLUMNS, eligible_days, event_table, signals, validation_inputs
 
 LABEL_COLUMNS = ["injection_id", "scenario", "start", "end", "severity", "duration_minutes"]
 
@@ -159,10 +159,12 @@ def simulate(frame, rules, config, partition):
 def save_simulation(frame, rules, config, partition, processed, reports):
     labels, summary, levels, alerts, matches = simulate(frame, rules, config, partition)
     labels.assign(status="SIMULATED").to_csv(processed / f"{partition}_injections.csv", index=False)
-    if alerts:
-        pd.concat(alerts, ignore_index=True).assign(status="SIMULATED").to_csv(
-            processed / f"{partition}_simulated_alerts.csv", index=False
-        )
+    all_alerts = pd.concat(alerts, ignore_index=True) if alerts else pd.DataFrame(
+        columns=[*EVENT_COLUMNS, "scenario"]
+    )
+    all_alerts.assign(status="SIMULATED").to_csv(
+        processed / f"{partition}_simulated_alerts.csv", index=False
+    )
     pd.concat(matches, ignore_index=True).assign(status="SIMULATED").to_csv(
         processed / f"{partition}_simulated_matches.csv", index=False
     )

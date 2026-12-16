@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Real-data dashboard verified locally. Next task — Day 12. Publication is pending.
+Current state — Offline end-to-end checks and UI verification complete. Next task — Day 13. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -15,7 +15,7 @@ Current state — Real-data dashboard verified locally. Next task — Day 12. Pu
 | 09 | Simulate | Complete | validation_injection_summary.csv and validation_injection_results.csv |
 | 10 | Evaluate | Complete | configs/frozen.json, metrics.json, holdout_accuracy.csv, events_summary.csv |
 | 11 | Dashboard | Complete | app/streamlit_app.py, make app and precomputed dashboard artefacts |
-| 12 | Tests and CI | Pending | |
+| 12 | Tests and CI | Complete locally | checks.yml, test_pipeline_app.py, dashboard screenshots |
 | 13 | Report | Pending | |
 | 14 | Reproduce | Pending | |
 
@@ -44,3 +44,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 10 · Committed the freeze before running make evaluate. On the locked 2,806-window holdout, MAE was 2.98 W clock median, 3.01 W time ridge, 2.47 W weather ridge and 2.51 W selected weather tree. The tree underperformed the clock baseline in October. Paired fixed/calibrated methods confirmed 36/35 of 72 simulated drops, while model fixed/calibrated confirmed 3/1. All eight simulated missing episodes were marked insufficient per rule. Reviewed grouped accuracy, observed-vs-simulated event counts and holdout.png. Ruff and 21 tests passed. One frozen holdout run.
 
 - 2026-12-16 · Day 11 · make app returned a healthy Streamlit endpoint on loopback. Streamlit AppTest exercised overview, daily comparison, an absent local date, filtered holdout alerts and its CSV download, the SIMULATED toggle and model evaluation. Verified healthy rendering from precomputed artefacts, with no fitting or network access during interaction. Ruff and 21 tests passed.
+
+- 2026-12-16 · Day 12 · Added GitHub Actions for Python 3.13 and read-only repository access. The first offline smoke test found a pandas Index used as an array and failed at cumsum. Changed demo profiles to return NumPy arrays. make lint test and make demo then succeeded (23 tests). AppTest compared the filtered table with the actual downloaded CSV and exercised missing-data onboarding. The pinned Matplotlib stack emitted 14 Pyparsing deprecation warnings in the smoke test. Captured real data on Chrome at 1440 px and 390 px wide; chart widths were 960 and 358 px with no page-level overflow. Hosted CI remains pending publication.

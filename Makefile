@@ -55,3 +55,13 @@ evaluate:
 .PHONY: app
 app:
 	$(BIN)/streamlit run app/streamlit_app.py --server.address 127.0.0.1
+
+RUN_DIR ?= artifacts/real
+DEMO_DIR ?= artifacts/demo
+RAW_DIR ?= data/raw/primary
+
+.PHONY: demo pipeline
+demo:
+	MPLBACKEND=Agg $(BIN)/python -m solarwatch.pipeline --demo --out "$(DEMO_DIR)"
+pipeline:
+	MPLBACKEND=Agg $(BIN)/python -m solarwatch.pipeline --out "$(RUN_DIR)" --raw "$(RAW_DIR)" $(if $(ARCHIVE),--archive "$(ARCHIVE)")
