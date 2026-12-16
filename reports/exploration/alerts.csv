@@ -1,0 +1,5 @@
+model,injected,detected,detection_rate,median_delay_minutes,unmatched_alerts,eligible_dates,unmatched_alerts_per_date,control_alerts,control_eligible_dates,control_alerts_per_date,evidence
+clock_median,45,21,0.4666666666666667,60.0,53,59,0.8983050847457628,67,59,1.1355932203389831,SIMULATED
+weather_ridge,45,14,0.3111111111111111,60.0,47,59,0.7966101694915254,58,59,0.9830508474576272,SIMULATED
+physics_hybrid,45,22,0.4888888888888889,60.0,84,59,1.423728813559322,103,59,1.7457627118644068,SIMULATED
+pvwatts_horizontal,45,22,0.4888888888888889,60.0,106,59,1.7966101694915255,121,59,2.0508474576271185,SIMULATED

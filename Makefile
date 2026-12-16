@@ -75,3 +75,7 @@ pipeline:
 .PHONY: verify
 verify:
 	$(BIN)/python scripts/verify_reproduction.py "$(RUN_DIR)/reports"
+
+.PHONY: physics
+physics:
+	$(BIN)/python -m solarwatch.physics

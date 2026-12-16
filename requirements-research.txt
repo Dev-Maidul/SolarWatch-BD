@@ -1,0 +1,4 @@
+# Install after make setup. The original frozen dependency lock remains intact.
+pvlib==0.13.1
+h5py==3.16.0
+reportlab==4.4.7

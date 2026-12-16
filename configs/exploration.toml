@@ -1,0 +1,17 @@
+[physics]
+method = "PVWatts DC with a horizontal-plane irradiance proxy"
+rated_power_w = 20.0
+gamma_per_c = -0.0045
+faiman_u0 = 25.0
+faiman_u1 = 6.84
+residual_ridge_alpha = 10.0
+weather_url = "https://archive-api.open-meteo.com/v1/archive?latitude=23.78&longitude=90.34&start_date=2019-11-01&end_date=2020-11-01&hourly=shortwave_radiation,direct_normal_irradiance,diffuse_radiation,temperature_2m,wind_speed_10m&wind_speed_unit=ms&timezone=Asia%2FDhaka&models=era5"
+weather_file = "data/raw/era5/response.json"
+
+[stress]
+severity = [0.10, 0.20, 0.40]
+duration_minutes = [60, 120, 180]
+repeats = 5
+guard_minutes = 60
+threshold = 0.20
+persistence_minutes = 60
