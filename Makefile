@@ -51,3 +51,7 @@ simulate:
 .PHONY: evaluate
 evaluate:
 	$(BIN)/python -m solarwatch.evaluate
+
+.PHONY: app
+app:
+	$(BIN)/streamlit run app/streamlit_app.py --server.address 127.0.0.1

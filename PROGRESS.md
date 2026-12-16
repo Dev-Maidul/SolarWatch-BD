@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Locked holdout evaluated. Next task — Day 11. Publication is pending.
+Current state — Real-data dashboard verified locally. Next task — Day 12. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -14,7 +14,7 @@ Current state — Locked holdout evaluated. Next task — Day 11. Publication is
 | 08 | Alert | Complete | alert_rules.json, alert_validation.csv and docs/alerts.md |
 | 09 | Simulate | Complete | validation_injection_summary.csv and validation_injection_results.csv |
 | 10 | Evaluate | Complete | configs/frozen.json, metrics.json, holdout_accuracy.csv, events_summary.csv |
-| 11 | Dashboard | Pending | |
+| 11 | Dashboard | Complete | app/streamlit_app.py, make app and precomputed dashboard artefacts |
 | 12 | Tests and CI | Pending | |
 | 13 | Report | Pending | |
 | 14 | Reproduce | Pending | |
@@ -42,3 +42,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 9 · make simulate ran seeded validation injections: 72 drops in each method and eight separate gaps. The two paired rules confirmed 36 and 35 drops; the fixed and calibrated model rules confirmed five and zero. Unchanged model controls already had 26 and ten events. All missing episodes were marked insufficient. Ruff and 21 tests passed, covering duplicates, late, missed and empty event sets and preservation of unmodified predictors. Rules were retained for the final test.
 
 - 2026-12-16 · Day 10 · Committed the freeze before running make evaluate. On the locked 2,806-window holdout, MAE was 2.98 W clock median, 3.01 W time ridge, 2.47 W weather ridge and 2.51 W selected weather tree. The tree underperformed the clock baseline in October. Paired fixed/calibrated methods confirmed 36/35 of 72 simulated drops, while model fixed/calibrated confirmed 3/1. All eight simulated missing episodes were marked insufficient per rule. Reviewed grouped accuracy, observed-vs-simulated event counts and holdout.png. Ruff and 21 tests passed. One frozen holdout run.
+
+- 2026-12-16 · Day 11 · make app returned a healthy Streamlit endpoint on loopback. Streamlit AppTest exercised overview, daily comparison, an absent local date, filtered holdout alerts and its CSV download, the SIMULATED toggle and model evaluation. Verified healthy rendering from precomputed artefacts, with no fitting or network access during interaction. Ruff and 21 tests passed.
