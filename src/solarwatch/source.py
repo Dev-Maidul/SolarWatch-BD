@@ -1,9 +1,12 @@
 """Acquire and verify the immutable V1 source archive."""
 import argparse
 import hashlib
+import http.client
 import json
+import os
 import shutil
 import stat
+import tempfile
 import time
 import tomllib
 import urllib.error
@@ -65,7 +68,7 @@ def download(endpoint, destination):
                         raise ValueError("Download exceeds size limit")
                     out.write(block)
             return
-        except (OSError, urllib.error.URLError):
+        except (OSError, http.client.IncompleteRead):
             if attempt == 2:
                 raise
             time.sleep(2**attempt)
@@ -76,15 +79,15 @@ def acquire(config, raw, local=None):
     raw.mkdir(parents=True, exist_ok=True)
     destination = raw / source["filename"]
     manifest = raw / "manifest.json"
-    partial = raw / ".archive.part"
-    incoming = raw / ".download.part"
-    try:
+    with tempfile.TemporaryDirectory(prefix=".acquire-", dir=raw) as scratch:
+        temporary = Path(scratch)
+        partial = temporary / "archive.part"
         if destination.exists():
             files = verify(destination, source)
         else:
             if local is None:
-                download(source["url"], incoming)
-                local = incoming
+                local = temporary / "download.part"
+                download(source["url"], local)
             if local.stat().st_size == source["bytes"] and sha256(local) == source["sha256"]:
                 shutil.copyfile(local, partial)
             else:
@@ -95,7 +98,10 @@ def acquire(config, raw, local=None):
                     with outer.open(entries[0]) as stream, partial.open("wb") as out:
                         shutil.copyfileobj(stream, out)
             files = verify(partial, source)
-            partial.rename(destination)
+            try:
+                os.link(partial, destination)
+            except FileExistsError:
+                files = verify(destination, source)
         if not manifest.exists():
             details = {
                 "version": config["dataset_version"],
@@ -107,10 +113,12 @@ def acquire(config, raw, local=None):
                 "retrieved_utc": datetime.now(timezone.utc).isoformat(),
                 "members": [{"name": x.filename, "bytes": x.file_size} for x in files],
             }
-            manifest.write_text(json.dumps(details, indent=2) + "\n")
-    finally:
-        partial.unlink(missing_ok=True)
-        incoming.unlink(missing_ok=True)
+            pending = temporary / "manifest.json"
+            pending.write_text(json.dumps(details, indent=2) + "\n")
+            try:
+                os.link(pending, manifest)
+            except FileExistsError:
+                pass
     return destination
 
 

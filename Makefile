@@ -4,7 +4,13 @@ BIN = $(VENV)/bin
 
 .PHONY: help setup lint test
 help:
-	@printf '%s\n' 'make setup  Create the environment' 'make lint   Check source' 'make test   Run offline tests'
+	@printf '%s\n' 'make setup     Create the locked Python environment' \
+		'make lint      Check source' 'make test      Run the offline suite' \
+		'make data      Acquire or verify the real-data cache' \
+		'make demo      Run the offline synthetic fixture' \
+		'make pipeline  Rebuild the frozen real-data study' \
+		'make app       Serve the read-only dashboard on loopback' \
+		'make verify    Compare a fresh run with the committed evidence'
 setup:
 	$(PYTHON) -m venv $(VENV)
 	$(BIN)/python -m pip install -r requirements.lock
@@ -16,7 +22,7 @@ test:
 
 .PHONY: data
 data:
-	$(BIN)/python -m solarwatch.source
+	$(BIN)/python -m solarwatch.source --raw "$(RAW_DIR)" $(if $(ARCHIVE),--archive "$(ARCHIVE)")
 
 .PHONY: ingest
 ingest:
@@ -65,3 +71,7 @@ demo:
 	MPLBACKEND=Agg $(BIN)/python -m solarwatch.pipeline --demo --out "$(DEMO_DIR)"
 pipeline:
 	MPLBACKEND=Agg $(BIN)/python -m solarwatch.pipeline --out "$(RUN_DIR)" --raw "$(RAW_DIR)" $(if $(ARCHIVE),--archive "$(ARCHIVE)")
+
+.PHONY: verify
+verify:
+	$(BIN)/python scripts/verify_reproduction.py "$(RUN_DIR)/reports"
