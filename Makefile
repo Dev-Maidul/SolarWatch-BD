@@ -17,3 +17,7 @@ test:
 .PHONY: data
 data:
 	$(BIN)/python -m solarwatch.source
+
+.PHONY: ingest
+ingest:
+	$(BIN)/python -m solarwatch.ingest

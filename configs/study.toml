@@ -8,3 +8,47 @@ url = "https://data.mendeley.com/public-api/zip/g6pxf8nnt6/download/1"
 filename = "Solar Dataset.zip"
 sha256 = "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95"
 bytes = 51359542
+
+[ingest]
+date_formats = ["%Y-%m-%d", "%m/%d/%Y"]
+time_format = "%I:%M:%S %p"
+panels = ["Clean", "Dusty"]
+current_scale = 0.001
+
+[ingest.shared]
+"Wind Speed" = "wind_speed_source"
+"Humidity" = "humidity_pct"
+"Air Pressure" = "pressure_hpa"
+"Tr(Hour)" = "source_hour"
+"Ideal_Irradiance" = "ideal_irradiance_source"
+
+[ingest.panel_fields]
+"{panel} Temperature" = "surface_temp_c"
+"{panel} Current" = "short_circuit_a"
+"{panel}_Temperature(K)" = "derived_temp_k"
+"{panel}_VOC" = "derived_voc_v"
+"{panel}_pmp" = "power_w"
+"{panel}_Module_Irradiance" = "module_irradiance_source"
+"{panel}_Module_Cumulative_Energy" = "module_cumulative_energy_source"
+"{panel}_Panel_Point_Energy" = "point_energy_source"
+"{panel}_Panel_Total_Energy" = "total_energy_source"
+
+# ISO month/day inversions cross-checked against each named member.
+[ingest.date_repairs]
+"Solar Dataset/12. DECEMBER/10th December with Energy.csv" = ["2019-10-12", "2019-12-10"]
+"Solar Dataset/12. DECEMBER/11th December with Energy.csv" = ["2019-11-12", "2019-12-11"]
+"Solar Dataset/12. DECEMBER/2nd December with Energy.csv" = ["2019-02-12", "2019-12-02"]
+"Solar Dataset/12. DECEMBER/4th December with Energy.csv" = ["2019-04-12", "2019-12-04"]
+"Solar Dataset/12. DECEMBER/5th December with Energy.csv" = ["2019-05-12", "2019-12-05"]
+"Solar Dataset/12. DECEMBER/6th December with Energy.csv" = ["2019-06-12", "2019-12-06"]
+"Solar Dataset/12. DECEMBER/7th December with Energy.csv" = ["2019-07-12", "2019-12-07"]
+"Solar Dataset/12. DECEMBER/9th December with Energy.csv" = ["2019-09-12", "2019-12-09"]
+"Solar Dataset/2. FEBRUARY/10th February with Energy.csv" = ["2020-10-02", "2020-02-10"]
+"Solar Dataset/2. FEBRUARY/11th February with Energy.csv" = ["2020-11-02", "2020-02-11"]
+"Solar Dataset/2. FEBRUARY/12th February with Energy.csv" = ["2020-12-02", "2020-02-12"]
+"Solar Dataset/2. FEBRUARY/1st February with Energy.csv" = ["2020-01-02", "2020-02-01"]
+"Solar Dataset/2. FEBRUARY/3rd February with Energy.csv" = ["2020-03-02", "2020-02-03"]
+"Solar Dataset/2. FEBRUARY/4th February with Energy.csv" = ["2020-04-02", "2020-02-04"]
+"Solar Dataset/2. FEBRUARY/5th February with Energy.csv" = ["2020-05-02", "2020-02-05"]
+"Solar Dataset/2. FEBRUARY/6th February with Energy.csv" = ["2020-06-02", "2020-02-06"]
+"Solar Dataset/2. FEBRUARY/7th February with Energy.csv" = ["2020-07-02", "2020-02-07"]
