@@ -1,0 +1,15 @@
+VENV ?= .venv
+PYTHON ?= python3
+BIN = $(VENV)/bin
+
+.PHONY: help setup lint test
+help:
+	@printf '%s\n' 'make setup  Create the environment' 'make lint   Check source' 'make test   Run offline tests'
+setup:
+	$(PYTHON) -m venv $(VENV)
+	$(BIN)/python -m pip install -r requirements.lock
+	$(BIN)/python -m pip install --no-deps -e .
+lint:
+	$(BIN)/ruff check .
+test:
+	$(BIN)/python -m pytest -q
