@@ -1,0 +1,106 @@
+{
+  "protocol_version": 1,
+  "study_config_sha256": "c22d1c4f911462d1a0e80d671eda5720f6a85acca6d9b9be57293dd32f43c322",
+  "dependency_lock_sha256": "2633fc10fc2deb7fd02c69e6e7e9e158099ea777e9eeac4fff8c29f873106032",
+  "input_sha256": "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95",
+  "dataset_version": "g6pxf8nnt6.1",
+  "seed": 42,
+  "selected_model": "hist_weather",
+  "baseline": "clock_median",
+  "features": {
+    "clock_median": [
+      "clock_bin"
+    ],
+    "ridge_time": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos"
+    ],
+    "ridge_weather": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos",
+      "wind_speed_source",
+      "humidity_pct",
+      "pressure_hpa"
+    ],
+    "hist_weather": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos",
+      "wind_speed_source",
+      "humidity_pct",
+      "pressure_hpa"
+    ]
+  },
+  "partitions": {
+    "train": {
+      "first": "2019-11-01",
+      "last": "2020-06-21",
+      "observed_dates": 177,
+      "eligible_windows": 7942,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 672
+      }
+    },
+    "validation": {
+      "first": "2020-06-24",
+      "last": "2020-08-30",
+      "observed_dates": 59,
+      "eligible_windows": 2682,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 48
+      }
+    },
+    "test": {
+      "first": "2020-08-31",
+      "last": "2020-10-30",
+      "observed_dates": 59,
+      "eligible_windows": 2806,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 0
+      }
+    }
+  },
+  "rules": [
+    {
+      "method": "paired",
+      "name": "fixed",
+      "threshold": 0.2,
+      "persistence_minutes": 30
+    },
+    {
+      "method": "paired",
+      "name": "validated",
+      "threshold": 0.09121710083359984,
+      "persistence_minutes": 60
+    },
+    {
+      "method": "model",
+      "name": "fixed",
+      "threshold": 0.2,
+      "persistence_minutes": 90
+    },
+    {
+      "method": "model",
+      "name": "validated",
+      "threshold": 0.5151118794631164,
+      "persistence_minutes": 90
+    }
+  ]
+}
