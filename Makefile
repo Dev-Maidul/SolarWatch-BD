@@ -33,3 +33,9 @@ pair:
 .PHONY: split
 split:
 	$(BIN)/python -m solarwatch.design
+
+.PHONY: train validate
+train:
+	$(BIN)/python -m solarwatch.models train
+validate:
+	$(BIN)/python -m solarwatch.models validate

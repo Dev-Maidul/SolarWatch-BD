@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Chronological split and feature policy verified. Next task — Day 7. Publication is pending.
+Current state — Validation modelling complete. Next task — Day 8. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Current state — Chronological split and feature policy verified. Next task —
 | 04 | Audit | Complete | reports/data_audit.md, quality.json, coverage.png, daily_traces.png |
 | 05 | Pair | Complete | reports/paired_summary.json, paired_monthly.csv, paired.png |
 | 06 | Split | Complete | reports/split.json and docs/evaluation_design.md |
-| 07 | Model | Pending | |
+| 07 | Model | Complete | validation.csv, model_metadata.json, validation_residuals.png |
 | 08 | Alert | Pending | |
 | 09 | Simulate | Pending | |
 | 10 | Evaluate | Pending | |
@@ -34,3 +34,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 5 · make pair ran after fixing timezone-aware pandas array broadcasting found by the irregular-grid test. Hand-checked the irregular trapezoids and zero-reference handling. Ruff and 11 tests passed. Inspected paired.png and the monthly table. Median signed gap was 2.4% over 273 eligible days, with 55 negative days. Sensitivity to removing repaired dates was 2.3% over 258 dates.
 
 - 2026-12-16 · Day 6 · make split froze the date ranges and source hash with 177/59/59 observed dates and 7,942/2,682/2,806 shared eligible windows. The 15-minute weather aggregates use same-window measurements and carry their latest sample time. Feature policy rejects future, target and panel-derived columns. Validation and holdout target performance were unused. Ruff and 17 tests passed.
+
+- 2026-12-16 · Day 7 · make train and make validate ran on CPU. On 2,682 identical validation windows, MAE was 2.76 W for clock median, 2.70 W for time-only ridge, 2.27 W for weather ridge and 1.73 W for weather histogram boosting. With weather, the matched ridge MAE fell 0.43 W (15.9%). The hypothesis that a simple clock or linear model would be competitive within 0.05 W failed on validation. Retained the tree model, with test accuracy unused. Ruff and 17 tests passed.

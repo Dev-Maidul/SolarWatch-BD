@@ -1,0 +1,46 @@
+{
+  "selected_model": "hist_weather",
+  "baseline": "clock_median",
+  "selection_rule": "First candidate in complexity order within tolerance of minimum validation MAE",
+  "tolerance_w": 0.05,
+  "scikit_learn": "1.6.1",
+  "train_windows": 7942,
+  "validation_windows": 2682,
+  "features": {
+    "clock_median": [
+      "clock_bin"
+    ],
+    "ridge_time": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos"
+    ],
+    "ridge_weather": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos",
+      "wind_speed_source",
+      "humidity_pct",
+      "pressure_hpa"
+    ],
+    "hist_weather": [
+      "day_sin",
+      "day_cos",
+      "day_sin2",
+      "day_cos2",
+      "season_sin",
+      "season_cos",
+      "wind_speed_source",
+      "humidity_pct",
+      "pressure_hpa"
+    ]
+  },
+  "seed": 42,
+  "training_input_sha256": "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95"
+}
