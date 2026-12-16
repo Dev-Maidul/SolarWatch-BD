@@ -34,7 +34,7 @@ make demo
 SOLARWATCH_PROCESSED=artifacts/demo/processed SOLARWATCH_REPORTS=artifacts/demo/reports make app
 ```
 
-Use a new output location for another run, for example `make pipeline RUN_DIR=artifacts/reproduction` or `make demo DEMO_DIR=artifacts/demo-replay`. The evaluation protects an existing holdout. Use `make verify` to compare a fresh run with the tracked results. [Reproduction guide](docs/reproduce.md) · [Developer plan](PLAN.md) · [Beginner prompts](docs/START_HERE.md) · [Audit trail](PROGRESS.md).
+Use a new output location for another run, for example `make pipeline RUN_DIR=artifacts/reproduction` or `make demo DEMO_DIR=artifacts/demo-replay`. The evaluation protects an existing holdout. Use `make verify` to compare a fresh run with the tracked results. [Reproduction guide](docs/reproduce.md) · [Developer plan](PLAN.md) · [Getting started](docs/START_HERE.md) · [Audit trail](PROGRESS.md).
 
 ## Data and methods
 
