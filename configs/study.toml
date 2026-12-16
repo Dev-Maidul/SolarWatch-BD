@@ -1,3 +1,10 @@
 seed = 42
 timezone = "Asia/Dhaka"
 dataset_version = "g6pxf8nnt6.1"
+
+[source]
+landing = "https://data.mendeley.com/datasets/g6pxf8nnt6/1"
+url = "https://data.mendeley.com/public-api/zip/g6pxf8nnt6/download/1"
+filename = "Solar Dataset.zip"
+sha256 = "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95"
+bytes = 51359542

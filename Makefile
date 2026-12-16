@@ -13,3 +13,7 @@ lint:
 	$(BIN)/ruff check .
 test:
 	$(BIN)/python -m pytest -q
+
+.PHONY: data
+data:
+	$(BIN)/python -m solarwatch.source
