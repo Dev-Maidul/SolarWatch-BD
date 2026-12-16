@@ -8,6 +8,12 @@ SolarWatch BD is a reproducible, CPU-only study of two 20 W photovoltaic panels 
 
 ![SolarWatch BD desktop dashboard showing shared daylight coverage from the real Dhaka rooftop data.](reports/dashboard.png)
 
+## Enhancements
+
+- Independent regional ERA5 irradiance supported an hourly PVWatts comparison. The residual hybrid reached **1.73 W MAE**, versus **2.09 W** for horizontal PVWatts and **1.99 W** for local-weather Ridge over 660 previously explored validation hours. The hybrid raised more unmatched alerts than local-weather Ridge. [Exploratory results](reports/exploration/physics.md)
+- The external Dhaka archive contained 2,880 half-hour readings. Target, cadence and panel metadata differences blocked a defensible cross-dataset score. [External audit](reports/external/transfer.md)
+- The read-only dashboard includes a compact attributed snapshot. [Community Cloud instructions](docs/deploy.md) · [PDF research report](output/pdf/solarwatch-bd-research-report.pdf)
+
 ## Quick start
 
 Use Python 3.13 and Make. The lock was tested with Python 3.13.2 on Apple Silicon.
@@ -19,7 +25,7 @@ make pipeline
 make app
 ```
 
-Open the local address printed by Streamlit, normally `http://127.0.0.1:8501`. The dashboard reads precomputed files from `artifacts/real/`. Filters support local dates, daily panel traces and downloadable inspection events. Simulated holdout results require an explicit toggle.
+Open the local address printed by Streamlit, normally `http://127.0.0.1:8501`. The dashboard can read local results from `artifacts/real/` or use its packaged real-data snapshot. Filters support local dates, daily panel traces and downloadable inspection events. Simulated holdout results require an explicit toggle.
 
 The pipeline downloads the public V1 archive, verifies the publisher's SHA-256 and caches the original under `data/raw/primary/`. If the host challenges automated downloads, open the [V1 landing page](https://data.mendeley.com/datasets/g6pxf8nnt6/1), choose **Download All** and save the ZIP inside `data/raw/primary/`. Pass the exact saved filename. Both the Download All wrapper and the exact original inner ZIP are accepted.
 

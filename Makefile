@@ -83,3 +83,9 @@ physics:
 .PHONY: external
 external:
 	$(BIN)/python -m solarwatch.external $(if $(ARCHIVE),--archive "$(ARCHIVE)")
+
+.PHONY: dashboard-data report
+dashboard-data:
+	$(BIN)/python scripts/export_dashboard.py
+report:
+	$(BIN)/python scripts/build_research_pdf.py

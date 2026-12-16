@@ -1,5 +1,6 @@
 """Read-only dashboard for the precomputed SolarWatch BD research outputs."""
 import os
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -7,7 +8,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from solarwatch.demo import dashboard_demo
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC_BUNDLE = ROOT / "app" / "precomputed"
 
 ZONE = "Asia/Dhaka"
 COLORS = {"Clean reference": "#087986", "Dusty comparison": "#b4502a",
@@ -201,21 +203,34 @@ def main():
     )
     st.title("SolarWatch BD")
     st.write("Paired rooftop solar monitoring and expected-output estimation in Dhaka.")
-    reproduced = Path("artifacts/real/reports/metrics.json").is_file()
-    processed = Path(os.environ.get(
-        "SOLARWATCH_PROCESSED", "artifacts/real/processed" if reproduced else "data/processed"
-    ))
-    reports = Path(os.environ.get("SOLARWATCH_REPORTS", "artifacts/real/reports" if reproduced else "reports"))
+    reproduced = (ROOT / "artifacts/real/reports/metrics.json").is_file()
+    local = ROOT / ("artifacts/real/processed" if reproduced else "data/processed")
+    default = local if (local / "dashboard_windows.parquet").is_file() else PUBLIC_BUNDLE
+    processed = Path(os.environ.get("SOLARWATCH_PROCESSED", default))
+    default_reports = ROOT / ("artifacts/real/reports" if reproduced and processed == local else "reports")
+    reports = Path(os.environ.get("SOLARWATCH_REPORTS", default_reports))
     demo = os.environ.get("SOLARWATCH_DEMO") == "1" or (processed.parent / "DEMO.txt").is_file()
-    ready = all((processed / name).exists() for name in ("dashboard_windows.parquet", "paired_days.csv"))
+    windows_path = processed / "dashboard_windows.parquet"
+    if not windows_path.is_file():
+        windows_path = processed / "dashboard_windows.csv.gz"
+    ready = windows_path.is_file() and (processed / "paired_days.csv").is_file()
     if not ready:
         st.info("Run `make setup` and `make pipeline` to prepare the real-data dashboard.")
         if not st.checkbox("Show a synthetic demo"):
             return
+        # Streamlit can run from a source checkout without installing the research package.
+        package_source = str(ROOT / "src")
+        if package_source not in sys.path:
+            sys.path.insert(0, package_source)
+        from solarwatch.demo import dashboard_demo
+
         demo = True
         windows, days = dashboard_demo()
     else:
-        windows = read(processed / "dashboard_windows.parquet")
+        windows = read(windows_path)
+        if "timestamp" in windows.columns:
+            windows["timestamp"] = local_time(windows.timestamp)
+            windows = windows.set_index("timestamp")
         days = read(processed / "paired_days.csv")
         days["date"] = local_time(days.date)
         days = days.set_index("date")

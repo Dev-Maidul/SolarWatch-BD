@@ -1,0 +1,30 @@
+{
+  "dataset_doi": "https://doi.org/10.17632/g6pxf8nnt6.1",
+  "dataset_version": "g6pxf8nnt6.1",
+  "licence": "CC BY 4.0",
+  "published_archive_sha256": "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95",
+  "frozen_protocol_sha256": "f27cab4a2f4005a5edc3eba6bc8aab723f021b14484b6304848c379a9678df9f",
+  "metrics_sha256": "e2a3fc2ebf6f7912e744cf964c77a1a9a67365a1df98dbbbbe0fe472181f1ebf",
+  "files": {
+    "dashboard_windows.csv.gz": {
+      "bytes": 376131,
+      "rows": 17568,
+      "sha256": "414d3479b087e9945574384e1cba45ba0a0027f1875b8d1ae21dfe764fdf121f"
+    },
+    "paired_days.csv": {
+      "bytes": 29121,
+      "rows": 366,
+      "sha256": "c1fb4101db07cb9851ecf4f0e583459208a71cbd2465be2c6c3b3bb9f6cc5ecc"
+    },
+    "observed_alerts.csv": {
+      "bytes": 73307,
+      "rows": 363,
+      "sha256": "01eebdb32af67f3cc77e0fa4a1104220bd293c4ad5c6ff04acde3701cc7c112f"
+    },
+    "test_simulated_alerts.csv": {
+      "bytes": 54045,
+      "rows": 264,
+      "sha256": "9e5f8741e2eacf09e7eb6e4b16d145ae1777f93e4925c848e678f07df4052a37"
+    }
+  }
+}

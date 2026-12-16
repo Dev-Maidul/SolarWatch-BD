@@ -1,0 +1,7 @@
+# Runtime-only requirements for Streamlit Community Cloud (Python 3.13).
+-c requirements.lock
+streamlit==1.46.1
+pandas==2.2.3
+plotly==6.1.2
+numpy==2.2.6
+pyarrow==20.0.0
