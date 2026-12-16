@@ -88,3 +88,12 @@ fixed_gap = 0.20
 validation_quantile = 0.90
 persistence_minutes = [30, 60, 90]
 max_validation_alerts_per_eligible_day = 0.20
+
+[simulation]
+drop_fractions = [0.10, 0.20, 0.40]
+duration_minutes = [30, 60, 120]
+repeats = 8
+missing_episodes = 8
+missing_duration_minutes = 60
+guard_minutes = 90
+comparison_noise_sd = 0.025

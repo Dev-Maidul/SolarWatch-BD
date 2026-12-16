@@ -43,3 +43,7 @@ validate:
 .PHONY: alerts
 alerts:
 	$(BIN)/python -m solarwatch.alerts
+
+.PHONY: simulate
+simulate:
+	$(BIN)/python -m solarwatch.simulation

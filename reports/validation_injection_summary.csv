@@ -1,0 +1,5 @@
+partition,status,method,rule,drop_injections,detected,late_overlaps,unmatched_alerts,eligible_days,unmatched_alerts_per_eligible_day,control_alerts,control_eligible_days,missing_injections,missing_injections_marked_insufficient,missing_injections_with_alert_overlap
+validation,SIMULATED,model,fixed,72,5,8,24,59,0.4067796610169492,26,59,8,8,0
+validation,SIMULATED,model,validated,72,0,1,10,59,0.1694915254237288,10,59,8,8,0
+validation,SIMULATED,paired,fixed,72,36,0,1,59,0.01694915254237288,0,59,8,8,0
+validation,SIMULATED,paired,validated,72,35,0,0,59,0.0,0,59,8,8,0
