@@ -82,3 +82,9 @@ tree_max_leaf_nodes = 15
 tree_min_samples_leaf = 45
 tie_mae_w = 0.05
 threads = 2
+
+[alerts]
+fixed_gap = 0.20
+validation_quantile = 0.90
+persistence_minutes = [30, 60, 90]
+max_validation_alerts_per_eligible_day = 0.20

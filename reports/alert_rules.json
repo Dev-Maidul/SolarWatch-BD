@@ -1,0 +1,26 @@
+[
+  {
+    "method": "paired",
+    "name": "fixed",
+    "threshold": 0.2,
+    "persistence_minutes": 30
+  },
+  {
+    "method": "paired",
+    "name": "validated",
+    "threshold": 0.09121710083359984,
+    "persistence_minutes": 60
+  },
+  {
+    "method": "model",
+    "name": "fixed",
+    "threshold": 0.2,
+    "persistence_minutes": 90
+  },
+  {
+    "method": "model",
+    "name": "validated",
+    "threshold": 0.5151118794631164,
+    "persistence_minutes": 90
+  }
+]

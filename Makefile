@@ -39,3 +39,7 @@ train:
 	$(BIN)/python -m solarwatch.models train
 validate:
 	$(BIN)/python -m solarwatch.models validate
+
+.PHONY: alerts
+alerts:
+	$(BIN)/python -m solarwatch.alerts

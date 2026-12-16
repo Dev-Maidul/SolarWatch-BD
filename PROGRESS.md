@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Validation modelling complete. Next task — Day 8. Publication is pending.
+Current state — Validation alert rules selected. Next task — Day 9. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -11,7 +11,7 @@ Current state — Validation modelling complete. Next task — Day 8. Publicatio
 | 05 | Pair | Complete | reports/paired_summary.json, paired_monthly.csv, paired.png |
 | 06 | Split | Complete | reports/split.json and docs/evaluation_design.md |
 | 07 | Model | Complete | validation.csv, model_metadata.json, validation_residuals.png |
-| 08 | Alert | Pending | |
+| 08 | Alert | Complete | alert_rules.json, alert_validation.csv and docs/alerts.md |
 | 09 | Simulate | Pending | |
 | 10 | Evaluate | Pending | |
 | 11 | Dashboard | Pending | |
@@ -36,3 +36,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 6 · make split froze the date ranges and source hash with 177/59/59 observed dates and 7,942/2,682/2,806 shared eligible windows. The 15-minute weather aggregates use same-window measurements and carry their latest sample time. Feature policy rejects future, target and panel-derived columns. Validation and holdout target performance were unused. Ruff and 17 tests passed.
 
 - 2026-12-16 · Day 7 · make train and make validate ran on CPU. On 2,682 identical validation windows, MAE was 2.76 W for clock median, 2.70 W for time-only ridge, 2.27 W for weather ridge and 1.73 W for weather histogram boosting. With weather, the matched ridge MAE fell 0.43 W (15.9%). The hypothesis that a simple clock or linear model would be competitive within 0.05 W failed on validation. Retained the tree model, with test accuracy unused. Ruff and 17 tests passed.
+
+- 2026-12-16 · Day 8 · make alerts tested 30/60/90-minute persistence on validation only. The fixed 20% model rule produced 26 observed events over 59 days even at 90 minutes and missed the validation alert budget. Its calibrated threshold was 51.5%, compared with 9.1% for the paired method. Stored both benchmarks. Tests asserted that spikes, low output, missing data, cross-window gaps and midnight interrupt events. Ruff and 19 tests passed.
