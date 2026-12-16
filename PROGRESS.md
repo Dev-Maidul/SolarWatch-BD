@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Real-data quality audit verified. Next task — Day 5. Publication is pending.
+Current state — Paired reference analysis verified. Next task — Day 6. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -8,7 +8,7 @@ Current state — Real-data quality audit verified. Next task — Day 5. Publica
 | 02 | Acquire | Complete | reports/data_audit.md, local source manifest and cache |
 | 03 | Parse | Complete | docs/data_dictionary.md and data/processed/observations.parquet |
 | 04 | Audit | Complete | reports/data_audit.md, quality.json, coverage.png, daily_traces.png |
-| 05 | Pair | Pending | |
+| 05 | Pair | Complete | reports/paired_summary.json, paired_monthly.csv, paired.png |
 | 06 | Split | Pending | |
 | 07 | Model | Pending | |
 | 08 | Alert | Pending | |
@@ -30,3 +30,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 3 · make ingest normalized 408,059 wide rows. One missing date was rejected. 17 member-specific ISO month/day inversions were repaired and flagged using member names, preserving the original dates. The naive ISO interpretation had created spurious dates and false overlaps. After repair, 816,116 panel rows became 816,034 after 82 conflict duplicates were removed and sidecarred. The published formula and implied median fill factor of 0.65 support calculated W as the analysis target. Ruff and eight tests passed. Wind units remain undocumented.
 
 - 2026-12-16 · Day 4 · make audit found 295 recorded local dates and 71 missing dates; 405,662 shared valid timestamps after conflicting and off-hours exclusions. Inspected both figures. Added a distinct zero-versus-missing test. Ruff and nine tests passed. Matplotlib emitted dependency deprecations when imported by tests; plotting imports now occur only during rendering.
+
+- 2026-12-16 · Day 5 · make pair ran after fixing timezone-aware pandas array broadcasting found by the irregular-grid test. Hand-checked the irregular trapezoids and zero-reference handling. Ruff and 11 tests passed. Inspected paired.png and the monthly table. Median signed gap was 2.4% over 273 eligible days, with 55 negative days. Sensitivity to removing repaired dates was 2.3% over 258 dates.

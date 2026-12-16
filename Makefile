@@ -25,3 +25,7 @@ ingest:
 .PHONY: audit
 audit:
 	$(BIN)/python -m solarwatch.quality
+
+.PHONY: pair
+pair:
+	$(BIN)/python -m solarwatch.pairing

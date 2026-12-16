@@ -1,0 +1,16 @@
+{
+  "window_minutes": 15,
+  "min_reference_w": 0.5,
+  "candidate_windows": 17568,
+  "eligible_windows": 12015,
+  "low_reference_covered_windows": 1415,
+  "eligible_daily_gaps": 273,
+  "median_daily_gap": 0.024263018286734314,
+  "negative_daily_gaps": 55,
+  "median_window_gap": 0.029042302618188656,
+  "negative_window_gaps": 2504,
+  "reference_wh_on_eligible_days": 19149.915461822693,
+  "comparison_wh_on_eligible_days": 18042.37941622787,
+  "eligible_days_without_repair": 258,
+  "median_daily_gap_without_repaired_dates": 0.023259841476862428
+}

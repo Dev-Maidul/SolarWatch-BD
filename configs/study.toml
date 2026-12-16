@@ -64,3 +64,7 @@ max_power_w = 30.0
 max_current_a = 2.0
 long_flatline_minutes = 10
 minimum_coverage = 0.80
+
+[pairing]
+window_minutes = 15
+min_reference_w = 0.5
