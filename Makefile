@@ -21,3 +21,7 @@ data:
 .PHONY: ingest
 ingest:
 	$(BIN)/python -m solarwatch.ingest
+
+.PHONY: audit
+audit:
+	$(BIN)/python -m solarwatch.quality

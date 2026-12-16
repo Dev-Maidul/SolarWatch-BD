@@ -1,13 +1,13 @@
 # SolarWatch BD progress
 
-Current state — V1 observations normalized. Next task — Day 4. Publication is pending.
+Current state — Real-data quality audit verified. Next task — Day 5. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
 | 01 | Bootstrap | Complete | Python 3.13.2, locked dependencies, lint and fixture test |
 | 02 | Acquire | Complete | reports/data_audit.md, local source manifest and cache |
 | 03 | Parse | Complete | docs/data_dictionary.md and data/processed/observations.parquet |
-| 04 | Audit | Pending | |
+| 04 | Audit | Complete | reports/data_audit.md, quality.json, coverage.png, daily_traces.png |
 | 05 | Pair | Pending | |
 | 06 | Split | Pending | |
 | 07 | Model | Pending | |
@@ -28,3 +28,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 2 · Read the Mendeley V1 landing page, manifest endpoint and API documentation. The direct file route returned HTTP 403. Retrieved the publisher's Download All ZIP in byte ranges, verified the nested original against the published SHA-256 and size, inspected three CSVs and counted 295. Re-ran make data from cache. Ruff and five tests passed, including cache reuse, corrupt input and unsafe paths.
 
 - 2026-12-16 · Day 3 · make ingest normalized 408,059 wide rows. One missing date was rejected. 17 member-specific ISO month/day inversions were repaired and flagged using member names, preserving the original dates. The naive ISO interpretation had created spurious dates and false overlaps. After repair, 816,116 panel rows became 816,034 after 82 conflict duplicates were removed and sidecarred. The published formula and implied median fill factor of 0.65 support calculated W as the analysis target. Ruff and eight tests passed. Wind units remain undocumented.
+
+- 2026-12-16 · Day 4 · make audit found 295 recorded local dates and 71 missing dates; 405,662 shared valid timestamps after conflicting and off-hours exclusions. Inspected both figures. Added a distinct zero-versus-missing test. Ruff and nine tests passed. Matplotlib emitted dependency deprecations when imported by tests; plotting imports now occur only during rendering.

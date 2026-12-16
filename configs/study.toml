@@ -52,3 +52,15 @@ current_scale = 0.001
 "Solar Dataset/2. FEBRUARY/5th February with Energy.csv" = ["2020-05-02", "2020-02-05"]
 "Solar Dataset/2. FEBRUARY/6th February with Energy.csv" = ["2020-06-02", "2020-02-06"]
 "Solar Dataset/2. FEBRUARY/7th February with Energy.csv" = ["2020-07-02", "2020-02-07"]
+
+[quality]
+campaign_start = "2019-11-01"
+campaign_end = "2020-10-31"
+start_hour = 6
+end_hour = 18
+cadence_seconds = 30
+max_gap_seconds = 75
+max_power_w = 30.0
+max_current_a = 2.0
+long_flatline_minutes = 10
+minimum_coverage = 0.80
