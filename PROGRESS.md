@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Offline end-to-end checks and UI verification complete. Next task — Day 13. Publication is pending.
+Current state — Research writing and application evidence complete. Next task — Day 14. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -16,7 +16,7 @@ Current state — Offline end-to-end checks and UI verification complete. Next t
 | 10 | Evaluate | Complete | configs/frozen.json, metrics.json, holdout_accuracy.csv, events_summary.csv |
 | 11 | Dashboard | Complete | app/streamlit_app.py, make app and precomputed dashboard artefacts |
 | 12 | Tests and CI | Complete locally | checks.yml, test_pipeline_app.py, dashboard screenshots |
-| 13 | Report | Pending | |
+| 13 | Report | Complete | README.md, reports/study.md, docs/interview.md, ignored local evidence |
 | 14 | Reproduce | Pending | |
 
 ## Session log
@@ -46,3 +46,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 11 · make app returned a healthy Streamlit endpoint on loopback. Streamlit AppTest exercised overview, daily comparison, an absent local date, filtered holdout alerts and its CSV download, the SIMULATED toggle and model evaluation. Verified healthy rendering from precomputed artefacts, with no fitting or network access during interaction. Ruff and 21 tests passed.
 
 - 2026-12-16 · Day 12 · Added GitHub Actions for Python 3.13 and read-only repository access. The first offline smoke test found a pandas Index used as an array and failed at cumsum. Changed demo profiles to return NumPy arrays. make lint test and make demo then succeeded (23 tests). AppTest compared the filtered table with the actual downloaded CSV and exercised missing-data onboarding. The pinned Matplotlib stack emitted 14 Pyparsing deprecation warnings in the smoke test. Captured real data on Chrome at 1440 px and 390 px wide; chart widths were 960 and 358 px with no page-level overflow. Hosted CI remains pending publication.
+
+- 2026-12-16 · Day 13 · Replaced the starter README while preserving its original text in docs/START_HERE.md. Wrote the research report and five evidence-based interview responses. Checked local links and headline values against quality, paired, holdout and simulation artefacts. Verified school connections against official Vaasa, IHU and UPV/EHU course pages. Wrote the two CV bullets and motivation paragraph to ignored docs/application_evidence.md. Ruff and 23 tests passed. Linux CPython 3.13 wheels resolved for the lock; the hosted workflow remains unrun.
