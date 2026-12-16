@@ -79,3 +79,7 @@ verify:
 .PHONY: physics
 physics:
 	$(BIN)/python -m solarwatch.physics
+
+.PHONY: external
+external:
+	$(BIN)/python -m solarwatch.external $(if $(ARCHIVE),--archive "$(ARCHIVE)")

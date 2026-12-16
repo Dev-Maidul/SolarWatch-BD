@@ -15,3 +15,10 @@ repeats = 5
 guard_minutes = 60
 threshold = 0.20
 persistence_minutes = 60
+
+[external]
+dataset_version = "x8wg7shknb.1"
+url = "https://data.mendeley.com/public-api/zip/x8wg7shknb/download/1"
+filename = "Combined_Solar_Field_Data_Jan_Jun_2025.csv"
+sha256 = "4d485eed0e7e112891ae21a908d3dd8dc057d901ef4b19da488a725a58d24bb3"
+bytes = 249755

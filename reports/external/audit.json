@@ -1,0 +1,73 @@
+{
+  "dataset_version": "x8wg7shknb.1",
+  "sha256": "4d485eed0e7e112891ae21a908d3dd8dc057d901ef4b19da488a725a58d24bb3",
+  "publisher_url": "https://data.mendeley.com/public-api/zip/x8wg7shknb/download/1",
+  "bytes": 249755,
+  "columns": [
+    "Timestamp",
+    "Date",
+    "Time",
+    "Irradiance(W/m\u00b2)",
+    "Temperature(\u00b0C)",
+    "Voltage_Fixed(V)",
+    "Current_Fixed(A)",
+    "Power_Fixed(W)",
+    "Voltage_Tracking(V)",
+    "Current_Tracking(A)",
+    "Power_Tracking(W)"
+  ],
+  "rows": 2880,
+  "local_time_assumption": "Asia/Dhaka",
+  "first": "2025-01-01T09:00:00+06:00",
+  "last": "2025-06-29T16:30:00+06:00",
+  "observed_dates": 180,
+  "within_date_intervals": {
+    "1800": 2700
+  },
+  "days_by_row_count": {
+    "16": 180
+  },
+  "duplicate_times": 0,
+  "timestamp_field_conflicts": 0,
+  "nonfinite_cells": 0,
+  "irradiance_range_w_m2": {
+    "min": 300.81,
+    "max": 1075.95
+  },
+  "temperature_range_c": {
+    "min": 26.24,
+    "max": 37.15
+  },
+  "power": {
+    "fixed": {
+      "power_w_min": 0.083,
+      "power_w_max": 1.397,
+      "product_discrepancies_over_0_02_w": 0,
+      "voltage_at_12_v": 0
+    },
+    "tracking": {
+      "power_w_min": 0.141,
+      "power_w_max": 2.004,
+      "product_discrepancies_over_0_02_w": 1,
+      "voltage_at_12_v": 792
+    }
+  },
+  "arithmetic_anomalies": [
+    {
+      "timestamp": "2025-01-01T09:00:00+06:00",
+      "panel": "tracking",
+      "reported_w": 0.141,
+      "voltage_times_current_w": 1.4974199999999998,
+      "residual_w": -1.3564199999999997
+    }
+  ],
+  "transfer": {
+    "status": "BLOCKED_INCOMPATIBLE_MEASUREMENTS",
+    "reasons": [
+      "The external electrical target aligns with operating V\u00d7I, while V1 uses calculated maximum power.",
+      "Known nameplate and geometry are unavailable for external panels; no defensible common output scale.",
+      "No shared locally measured wind, humidity or pressure predictors in the external release.",
+      "Thirty-minute released cadence cannot verify the frozen 15-minute alert design."
+    ]
+  }
+}
