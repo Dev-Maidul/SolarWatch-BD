@@ -1,0 +1,55 @@
+{
+  "dataset_version": "g6pxf8nnt6.1",
+  "input_sha256": "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95",
+  "seed": 42,
+  "timezone": "Asia/Dhaka",
+  "target": "reference_w",
+  "time_features": [
+    "day_sin",
+    "day_cos",
+    "day_sin2",
+    "day_cos2",
+    "season_sin",
+    "season_cos"
+  ],
+  "weather_features": [
+    "wind_speed_source",
+    "humidity_pct",
+    "pressure_hpa"
+  ],
+  "partitions": {
+    "train": {
+      "first": "2019-11-01",
+      "last": "2020-06-21",
+      "observed_dates": 177,
+      "eligible_windows": 7942,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 672
+      }
+    },
+    "validation": {
+      "first": "2020-06-24",
+      "last": "2020-08-30",
+      "observed_dates": 59,
+      "eligible_windows": 2682,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 48
+      }
+    },
+    "test": {
+      "first": "2020-08-31",
+      "last": "2020-10-30",
+      "observed_dates": 59,
+      "eligible_windows": 2806,
+      "weather_missing_eligible_windows": {
+        "wind_speed_source": 0,
+        "humidity_pct": 0,
+        "pressure_hpa": 0
+      }
+    }
+  }
+}

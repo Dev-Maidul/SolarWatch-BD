@@ -68,3 +68,9 @@ minimum_coverage = 0.80
 [pairing]
 window_minutes = 15
 min_reference_w = 0.5
+
+[evaluation]
+train_fraction = 0.60
+validation_fraction = 0.20
+time_features = ["day_sin", "day_cos", "day_sin2", "day_cos2", "season_sin", "season_cos"]
+weather_features = ["wind_speed_source", "humidity_pct", "pressure_hpa"]

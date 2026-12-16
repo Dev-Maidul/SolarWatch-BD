@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Paired reference analysis verified. Next task — Day 6. Publication is pending.
+Current state — Chronological split and feature policy verified. Next task — Day 7. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Current state — Paired reference analysis verified. Next task — Day 6. Publi
 | 03 | Parse | Complete | docs/data_dictionary.md and data/processed/observations.parquet |
 | 04 | Audit | Complete | reports/data_audit.md, quality.json, coverage.png, daily_traces.png |
 | 05 | Pair | Complete | reports/paired_summary.json, paired_monthly.csv, paired.png |
-| 06 | Split | Pending | |
+| 06 | Split | Complete | reports/split.json and docs/evaluation_design.md |
 | 07 | Model | Pending | |
 | 08 | Alert | Pending | |
 | 09 | Simulate | Pending | |
@@ -32,3 +32,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 4 · make audit found 295 recorded local dates and 71 missing dates; 405,662 shared valid timestamps after conflicting and off-hours exclusions. Inspected both figures. Added a distinct zero-versus-missing test. Ruff and nine tests passed. Matplotlib emitted dependency deprecations when imported by tests; plotting imports now occur only during rendering.
 
 - 2026-12-16 · Day 5 · make pair ran after fixing timezone-aware pandas array broadcasting found by the irregular-grid test. Hand-checked the irregular trapezoids and zero-reference handling. Ruff and 11 tests passed. Inspected paired.png and the monthly table. Median signed gap was 2.4% over 273 eligible days, with 55 negative days. Sensitivity to removing repaired dates was 2.3% over 258 dates.
+
+- 2026-12-16 · Day 6 · make split froze the date ranges and source hash with 177/59/59 observed dates and 7,942/2,682/2,806 shared eligible windows. The 15-minute weather aggregates use same-window measurements and carry their latest sample time. Feature policy rejects future, target and panel-derived columns. Validation and holdout target performance were unused. Ruff and 17 tests passed.

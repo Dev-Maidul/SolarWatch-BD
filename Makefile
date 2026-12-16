@@ -29,3 +29,7 @@ audit:
 .PHONY: pair
 pair:
 	$(BIN)/python -m solarwatch.pairing
+
+.PHONY: split
+split:
+	$(BIN)/python -m solarwatch.design
