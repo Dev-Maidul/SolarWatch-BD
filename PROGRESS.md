@@ -1,6 +1,6 @@
 # SolarWatch BD progress
 
-Current state — Validation stress test complete. Next task — Day 10. Publication is pending.
+Current state — Locked holdout evaluated. Next task — Day 11. Publication is pending.
 
 | Day | Deliverable | Status | Evidence |
 |---|---|---|---|
@@ -13,7 +13,7 @@ Current state — Validation stress test complete. Next task — Day 10. Publica
 | 07 | Model | Complete | validation.csv, model_metadata.json, validation_residuals.png |
 | 08 | Alert | Complete | alert_rules.json, alert_validation.csv and docs/alerts.md |
 | 09 | Simulate | Complete | validation_injection_summary.csv and validation_injection_results.csv |
-| 10 | Evaluate | Pending | |
+| 10 | Evaluate | Complete | configs/frozen.json, metrics.json, holdout_accuracy.csv, events_summary.csv |
 | 11 | Dashboard | Pending | |
 | 12 | Tests and CI | Pending | |
 | 13 | Report | Pending | |
@@ -40,3 +40,5 @@ Append date, day, commands run, tests passed/failed, evidence paths, data or mod
 - 2026-12-16 · Day 8 · make alerts tested 30/60/90-minute persistence on validation only. The fixed 20% model rule produced 26 observed events over 59 days even at 90 minutes and missed the validation alert budget. Its calibrated threshold was 51.5%, compared with 9.1% for the paired method. Stored both benchmarks. Tests asserted that spikes, low output, missing data, cross-window gaps and midnight interrupt events. Ruff and 19 tests passed.
 
 - 2026-12-16 · Day 9 · make simulate ran seeded validation injections: 72 drops in each method and eight separate gaps. The two paired rules confirmed 36 and 35 drops; the fixed and calibrated model rules confirmed five and zero. Unchanged model controls already had 26 and ten events. All missing episodes were marked insufficient. Ruff and 21 tests passed, covering duplicates, late, missed and empty event sets and preservation of unmodified predictors. Rules were retained for the final test.
+
+- 2026-12-16 · Day 10 · Committed the freeze before running make evaluate. On the locked 2,806-window holdout, MAE was 2.98 W clock median, 3.01 W time ridge, 2.47 W weather ridge and 2.51 W selected weather tree. The tree underperformed the clock baseline in October. Paired fixed/calibrated methods confirmed 36/35 of 72 simulated drops, while model fixed/calibrated confirmed 3/1. All eight simulated missing episodes were marked insufficient per rule. Reviewed grouped accuracy, observed-vs-simulated event counts and holdout.png. Ruff and 21 tests passed. One frozen holdout run.

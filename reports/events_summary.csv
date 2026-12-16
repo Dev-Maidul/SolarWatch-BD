@@ -1,0 +1,9 @@
+partition,evidence,method,rule,events,eligible_days,events_per_eligible_day,injected_drops,detected_drops,late_overlaps,unmatched_alerts,unmatched_alerts_per_eligible_day,control_alerts,control_eligible_days
+test,OBSERVED,paired,fixed,3.0,59,0.05084745762711865,,,,,,,
+test,OBSERVED,paired,validated,1.0,59,0.01694915254237288,,,,,,,
+test,OBSERVED,model,fixed,38.0,59,0.6440677966101694,,,,,,,
+test,OBSERVED,model,validated,26.0,59,0.4406779661016949,,,,,,,
+test,SIMULATED,model,fixed,,59,,72.0,3.0,4.0,36.0,0.6101694915254238,38.0,59.0
+test,SIMULATED,model,validated,,59,,72.0,1.0,3.0,25.0,0.423728813559322,26.0,59.0
+test,SIMULATED,paired,fixed,,59,,72.0,36.0,0.0,1.0,0.01694915254237288,0.0,59.0
+test,SIMULATED,paired,validated,,59,,72.0,35.0,0.0,0.0,0.0,0.0,59.0

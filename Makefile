@@ -47,3 +47,7 @@ alerts:
 .PHONY: simulate
 simulate:
 	$(BIN)/python -m solarwatch.simulation
+
+.PHONY: evaluate
+evaluate:
+	$(BIN)/python -m solarwatch.evaluate

@@ -1,0 +1,130 @@
+{
+  "protocol_version": 1,
+  "protocol_sha256": "f27cab4a2f4005a5edc3eba6bc8aab723f021b14484b6304848c379a9678df9f",
+  "source_version": "g6pxf8nnt6.1",
+  "input_sha256": "038a144bb645dc8901a5a4c8844fefd14e4b8f46930eff6febed5c21bc87fe95",
+  "command": "make evaluate",
+  "partition": {
+    "first": "2020-08-31",
+    "last": "2020-10-30",
+    "observed_dates": 59,
+    "eligible_windows": 2806,
+    "weather_missing_eligible_windows": {
+      "wind_speed_source": 0,
+      "humidity_pct": 0,
+      "pressure_hpa": 0
+    }
+  },
+  "seed": 42,
+  "selected_model": "hist_weather",
+  "baseline": "clock_median",
+  "observed_paired": {
+    "eligible_days": 57,
+    "negative_gap_days": 27,
+    "median_daily_signed_gap": 0.0030130371936668
+  },
+  "expected_output_accuracy": {
+    "unit": "W",
+    "sample": "shared eligible 15-minute windows",
+    "models": [
+      {
+        "model": "clock_median",
+        "n": 2806,
+        "mae_w": 2.9763758201317,
+        "rmse_w": 4.18386171937828,
+        "r2": 0.27488685032037
+      },
+      {
+        "model": "ridge_time",
+        "n": 2806,
+        "mae_w": 3.00911539587614,
+        "rmse_w": 3.88452179716505,
+        "r2": 0.37493344509632
+      },
+      {
+        "model": "ridge_weather",
+        "n": 2806,
+        "mae_w": 2.46817430750659,
+        "rmse_w": 3.22102088615669,
+        "r2": 0.57022790012884
+      },
+      {
+        "model": "hist_weather",
+        "n": 2806,
+        "mae_w": 2.51465345650355,
+        "rmse_w": 3.66973410021776,
+        "r2": 0.44214628257438
+      }
+    ]
+  },
+  "simulated_detection": [
+    {
+      "partition": "test",
+      "status": "SIMULATED",
+      "method": "model",
+      "rule": "fixed",
+      "drop_injections": 72,
+      "detected": 3,
+      "late_overlaps": 4,
+      "unmatched_alerts": 36,
+      "eligible_days": 59,
+      "unmatched_alerts_per_eligible_day": 0.6101694915254238,
+      "control_alerts": 38,
+      "control_eligible_days": 59,
+      "missing_injections": 8,
+      "missing_injections_marked_insufficient": 8,
+      "missing_injections_with_alert_overlap": 0
+    },
+    {
+      "partition": "test",
+      "status": "SIMULATED",
+      "method": "model",
+      "rule": "validated",
+      "drop_injections": 72,
+      "detected": 1,
+      "late_overlaps": 3,
+      "unmatched_alerts": 25,
+      "eligible_days": 59,
+      "unmatched_alerts_per_eligible_day": 0.423728813559322,
+      "control_alerts": 26,
+      "control_eligible_days": 59,
+      "missing_injections": 8,
+      "missing_injections_marked_insufficient": 8,
+      "missing_injections_with_alert_overlap": 0
+    },
+    {
+      "partition": "test",
+      "status": "SIMULATED",
+      "method": "paired",
+      "rule": "fixed",
+      "drop_injections": 72,
+      "detected": 36,
+      "late_overlaps": 0,
+      "unmatched_alerts": 1,
+      "eligible_days": 59,
+      "unmatched_alerts_per_eligible_day": 0.01694915254237288,
+      "control_alerts": 0,
+      "control_eligible_days": 59,
+      "missing_injections": 8,
+      "missing_injections_marked_insufficient": 8,
+      "missing_injections_with_alert_overlap": 0
+    },
+    {
+      "partition": "test",
+      "status": "SIMULATED",
+      "method": "paired",
+      "rule": "validated",
+      "drop_injections": 72,
+      "detected": 35,
+      "late_overlaps": 0,
+      "unmatched_alerts": 0,
+      "eligible_days": 59,
+      "unmatched_alerts_per_eligible_day": 0.0,
+      "control_alerts": 0,
+      "control_eligible_days": 59,
+      "missing_injections": 8,
+      "missing_injections_marked_insufficient": 8,
+      "missing_injections_with_alert_overlap": 0
+    }
+  ]
+}
