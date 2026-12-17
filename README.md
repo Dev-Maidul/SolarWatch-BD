@@ -1,5 +1,7 @@
 # SolarWatch BD
 
+[Open the live dashboard](https://solarwatch-bd.streamlit.app/)
+
 SolarWatch BD is a reproducible, CPU-only study of two 20 W photovoltaic panels on one Dhaka rooftop. It asks when the comparison panel persistently falls below its paired reference and how much measured weather improves a retrospective estimate of the reference panel's output.
 
 - **Observed pairing.** The median signed daily gap was **2.4% across 273 eligible dates**, with 55 dates favoring the comparison panel. Daily energy was integrated from the publisher's calculated maximum power. [Paired evidence](reports/paired_summary.json)

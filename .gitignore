@@ -1,8 +1,6 @@
 .DS_Store
 .venv/
 venv/
-.env
-.env.*
 !.env.example
 .streamlit/secrets.toml
 *.pem
@@ -28,3 +26,5 @@ outputs/
 *.log
 docs/application_evidence.md
 private/
+config.bat
+node_modules
